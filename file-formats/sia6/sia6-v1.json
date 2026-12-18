@@ -192,16 +192,11 @@
         "description": "Service assignment",
         "type": "object",
         "properties": {
-          "name": {
+          "id": {
             "title": "Service Name",
             "description": "Service name",
             "type": "string",
             "maxLength": 40
-          },
-          "description": {
-            "title": "Description",
-            "description": "Service description text",
-            "type": "string"
           },
           "type": {
             "title": "Service Type",
@@ -289,7 +284,7 @@
         },
         "additionalProperties": false,
         "required": [
-          "name",
+          "id",
           "type"
         ]
       }
@@ -332,12 +327,6 @@
               "Changed",
               "Updated"
             ]
-          },
-          "description": {
-            "title": "Description",
-            "description": "Description text of the authorization object",
-            "type": "string",
-            "maxLength": 60
           },
           "authorizations": {
             "title": "Authorization Instances",
@@ -460,7 +449,7 @@
                           "Updated"
                         ]
                       },
-                      "isActivity": {
+                      "isActivityField": {
                         "title": "Is Activity Field",
                         "description": "Indicates whether the field is an activity field",
                         "type": "boolean"
@@ -502,12 +491,6 @@
             "description": "ID of the assigned restriction type",
             "type": "string",
             "maxLength": 30
-          },
-          "description": {
-            "title": "Description",
-            "description": "Description text of the restriction type",
-            "type": "string",
-            "maxLength": 80
           },
           "writeAccess": {
             "title": "Write Access",

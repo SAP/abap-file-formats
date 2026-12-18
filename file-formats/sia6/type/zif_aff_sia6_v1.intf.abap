@@ -245,11 +245,7 @@ INTERFACE zif_aff_sia6_v1
       "! <p class="shorttext">Service Name</p>
       "! Service name
       "! $required
-      name                    TYPE c LENGTH 40,
-
-      "! <p class="shorttext">Description</p>
-      "! Service description text
-      description             TYPE string,
+      id                      TYPE c LENGTH 40,
 
       "! <p class="shorttext">Service Type</p>
       "! Type of the service
@@ -272,7 +268,7 @@ INTERFACE zif_aff_sia6_v1
 
   "! <p class="shorttext">Services</p>
   "! Service assignments
-  TYPES ty_services TYPE SORTED TABLE OF ty_service WITH UNIQUE KEY name type.
+  TYPES ty_services TYPE SORTED TABLE OF ty_service WITH UNIQUE KEY id type.
 
   TYPES:
     "! <p class="shorttext">Authorization Field Value Range</p>
@@ -301,19 +297,19 @@ INTERFACE zif_aff_sia6_v1
       "! <p class="shorttext">Field ID</p>
       "! ID of the authorization field
       "! $required
-      id          TYPE c LENGTH 10,
+      id                TYPE if_aff_auth_types_v1=>ty_auth_field,
 
       "! <p class="shorttext">Values</p>
       "! Authorization field value ranges
-      values      TYPE ty_auth_field_values,
+      values            TYPE ty_auth_field_values,
 
       "! <p class="shorttext">Status</p>
       "! Maintenance status of authorization field
-      status      TYPE ty_auth_status,
+      status            TYPE ty_auth_status,
 
       "! <p class="shorttext">Is Activity Field</p>
       "! Indicates whether the field is an activity field
-      is_activity TYPE abap_bool,
+      is_activity_field TYPE abap_bool,
 
     END OF ty_auth_field.
 
@@ -329,7 +325,7 @@ INTERFACE zif_aff_sia6_v1
       "! <p class="shorttext">Authorization Object ID</p>
       "! ID of the authorization object
       "! $required
-      authorization_object_id TYPE c LENGTH 10,
+      authorization_object_id TYPE if_aff_auth_types_v1=>ty_auth_object_name,
 
       "! <p class="shorttext">Instance Number</p>
       "! Authorization object instance number
@@ -366,15 +362,11 @@ INTERFACE zif_aff_sia6_v1
       "! <p class="shorttext">Authorization Object ID</p>
       "! ID of the authorization object
       "! $required
-      id             TYPE c LENGTH 10,
+      id             TYPE if_aff_auth_types_v1=>ty_auth_object_name,
 
       "! <p class="shorttext">Status</p>
       "! Maintenance status of authorization object
       status         TYPE ty_auth_status,
-
-      "! <p class="shorttext">Description</p>
-      "! Description text of the authorization object
-      description    TYPE c LENGTH 60,
 
       "! <p class="shorttext">Authorization Instances</p>
       "! Authorization object instances
@@ -394,11 +386,7 @@ INTERFACE zif_aff_sia6_v1
       "! <p class="shorttext">Restriction Type ID</p>
       "! ID of the assigned restriction type
       "! $required
-      id           TYPE c LENGTH 30,
-
-      "! <p class="shorttext">Description</p>
-      "! Description text of the restriction type
-      description  TYPE c LENGTH 80,
+      id           TYPE zif_aff_types_v1=>ty_object_name_30,
 
       "! <p class="shorttext">Write Access</p>
       "! Indicates whether write access restriction is active

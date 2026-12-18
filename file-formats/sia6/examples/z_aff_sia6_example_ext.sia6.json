@@ -11,8 +11,7 @@
   },
   "services": [
     {
-      "name": "Z_SRVC_EXAMPLE",
-      "description": "Example service",
+      "id": "Z_SRVC_EXAMPLE",
       "type": "odataV4",
       "serviceId": "30C9E656A21BF6F30B3DA55ABE8BF8"
     }
@@ -21,7 +20,6 @@
     {
       "id": "Z_AUTH_OBJ",
       "status": "standard",
-      "description": "Example authorization object",
       "authorizations": [
         {
           "authorizationObjectId": "Z_AUTH_OBJ",
@@ -37,7 +35,7 @@
                 }
               ],
               "status": "standard",
-              "isActivity": true
+              "isActivityField": true
             },
             {
               "id": "Z_AUTH_FLD",
@@ -57,7 +55,6 @@
   "restrictionTypes": [
     {
       "id": "Z_RSTR_TYP",
-      "description": "Example restriction type",
       "writeAccess": true,
       "readAccess": true,
       "f4Access": true
