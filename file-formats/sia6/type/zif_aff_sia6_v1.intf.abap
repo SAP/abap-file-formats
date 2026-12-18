@@ -297,7 +297,7 @@ INTERFACE zif_aff_sia6_v1
       "! <p class="shorttext">Field ID</p>
       "! ID of the authorization field
       "! $required
-      id                TYPE if_aff_auth_types_v1=>ty_auth_field,
+      id                TYPE zif_aff_auth_types_v1=>ty_auth_field,
 
       "! <p class="shorttext">Values</p>
       "! Authorization field value ranges
@@ -325,7 +325,7 @@ INTERFACE zif_aff_sia6_v1
       "! <p class="shorttext">Authorization Object ID</p>
       "! ID of the authorization object
       "! $required
-      authorization_object_id TYPE if_aff_auth_types_v1=>ty_auth_object_name,
+      authorization_object_id TYPE zif_aff_auth_types_v1=>ty_auth_object_name,
 
       "! <p class="shorttext">Instance Number</p>
       "! Authorization object instance number
@@ -362,7 +362,7 @@ INTERFACE zif_aff_sia6_v1
       "! <p class="shorttext">Authorization Object ID</p>
       "! ID of the authorization object
       "! $required
-      id             TYPE if_aff_auth_types_v1=>ty_auth_object_name,
+      id             TYPE zif_aff_auth_types_v1=>ty_auth_object_name,
 
       "! <p class="shorttext">Status</p>
       "! Maintenance status of authorization object
