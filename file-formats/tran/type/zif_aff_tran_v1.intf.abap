@@ -387,8 +387,9 @@ INTERFACE zif_aff_tran_v1
       "! administrator with customer-specific values.
       default_without_values TYPE ty_maintenance_status VALUE 'V',
       "! <p class="shorttext">Default Inactive</p>
-      "! Deliverable with or without field values. Inactive defaults are ignored in role maintenance. Assigned to objects protecting
-      "! functions that should only be used if dictated by explicit customer requirements.
+      "! Deliverable with or without field values. Inactive defaults are ignored in role maintenance.
+      "! Assigned to objects protecting functions that should only be used if dictated
+      "! by explicit customer requirements.
       inactive_values        TYPE ty_maintenance_status VALUE 'I',
       "! <p class="shorttext">No Authorization Check</p>
       "! For objects with this status, the authorization check always returns the value sy-subrc = 0 regardless
