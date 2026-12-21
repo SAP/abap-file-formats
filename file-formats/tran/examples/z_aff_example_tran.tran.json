@@ -21,7 +21,8 @@
     "uiAttributes": {
       "inheritanceMode": "active",
       "pervasiveMode": "disabled",
-      "win32Mode": "notSupported"
+      "webguiMode": "supported",
+      "platinMode": "supported"
     }
   },
   "authorizations": {

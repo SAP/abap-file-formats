@@ -38,6 +38,9 @@ INTERFACE zif_aff_tran_v1
       "! Variant transactions customize dialog or report transactions by adapting menus and screens at runtime.
       "! They let you preset field values, set field attributes, or hide screens to streamline user interaction.
       variant_transaction   TYPE ty_transaction_type VALUE 'V',
+      "! <p class="shorttext">Menu Transaction (obsolete)</p>
+      "! Menu Transaction are obsolate.
+      menu_transaction      TYPE ty_transaction_type VALUE 'M',
     END OF co_transaction_type.
 
   "! <p class="shorttext">Program</p>
@@ -258,6 +261,8 @@ INTERFACE zif_aff_tran_v1
     END OF ty_variant_transaction.
 
   TYPES:
+    "! <p class="shorttext">General Information</p>
+    "! General information
     BEGIN OF ty_general_information,
       "! <p class="shorttext">Type</p>
       "! The transaction type defines which object will be started at runtime when the transaction is called.
@@ -360,9 +365,12 @@ INTERFACE zif_aff_tran_v1
     "! whether an authorization default is added to a data of role by the profile
     "! generator when the app is in the role menu.
     BEGIN OF co_maintenance_status,
+      "! <p class="shorttext">Undefined_Space</p>
+      "! The maintenance status is undefined and must be specified.
+      undefined_space        TYPE ty_maintenance_status VALUE ' ',
       "! <p class="shorttext">Undefined</p>
       "! The maintenance status is undefined and must be specified.
-      undefined              TYPE ty_maintenance_status VALUE ' ',
+      undefined              TYPE ty_maintenance_status VALUE 'U',
       "! <p class="shorttext">No Default</p>
       "! This status is given to all objects that are not required for the execution
       "! of functions in the application. The authorization check is executed in exactly
@@ -379,10 +387,15 @@ INTERFACE zif_aff_tran_v1
       "! administrator with customer-specific values.
       default_without_values TYPE ty_maintenance_status VALUE 'V',
       "! <p class="shorttext">Default Inactive</p>
+      "! Deliverable with or without field values. Inactive defaults are ignored in role maintenance.
+      "! Assigned to objects protecting functions that should only be used if dictated
+      "! by explicit customer requirements.
+      inactive_values        TYPE ty_maintenance_status VALUE 'I',
+      "! <p class="shorttext">No Authorization Check</p>
       "! For objects with this status, the authorization check always returns the value sy-subrc = 0 regardless
       "! of which authorizations the user actually has. For objects belonging to the application areas
       "! Basis (S_*) and HR (P_* and PLOG), it is forbidden.
-      inactive_values        TYPE ty_maintenance_status VALUE 'I',
+      no_authorization_check TYPE ty_maintenance_status VALUE 'N',
     END OF co_maintenance_status.
 
   "! $values {@link zif_aff_tran_v1.data:co_inheritance_mode}
@@ -682,8 +695,8 @@ INTERFACE zif_aff_tran_v1
   "! $default {@link zif_aff_tran_v1.data:co_ua_pervasive_mode.enabled}
   TYPES ty_ua_pervasive_mode TYPE c LENGTH 1.
   CONSTANTS:
-    "! <p class="shorttext">UI Attributes Inheritance Mode</p>
-    "! UI attributes inheritance mode
+    "! <p class="shorttext">UI Attributes Pervasive Mode</p>
+    "! Controls whether pervasive mode is enabled or disabled
     BEGIN OF co_ua_pervasive_mode,
       "! <p class="shorttext">Disabled</p>
       "! Disabled
@@ -694,7 +707,7 @@ INTERFACE zif_aff_tran_v1
     END OF co_ua_pervasive_mode.
 
   "! $values {@link zif_aff_tran_v1.data:co_ua_support_mode}
-  "! $default {@link zif_aff_tran_v1.data:co_ua_support_mode.supported}
+  "! $default {@link zif_aff_tran_v1.data:co_ua_support_mode.not_supported}
   TYPES ty_ua_support_mode TYPE c LENGTH 1.
   CONSTANTS:
     "! <p class="shorttext">SAP GUI Support</p>
@@ -711,17 +724,17 @@ INTERFACE zif_aff_tran_v1
   "! <p class="shorttext">SAP GUI for Java</p>
   "! SAP GUI for Java
   "! $values {@link zif_aff_tran_v1.data:co_ua_support_mode}
-  "! $default {@link zif_aff_tran_v1.data:co_ua_support_mode.supported}
+  "! $default {@link zif_aff_tran_v1.data:co_ua_support_mode.not_supported}
   TYPES ty_ua_platin_mode TYPE ty_ua_support_mode.
   "! <p class="shorttext">SAP GUI for HTML</p>
   "! SAP GUI for HTML
   "! $values {@link zif_aff_tran_v1.data:co_ua_support_mode}
-  "! $default {@link zif_aff_tran_v1.data:co_ua_support_mode.supported}
+  "! $default {@link zif_aff_tran_v1.data:co_ua_support_mode.not_supported}
   TYPES ty_ua_webgui_mode TYPE ty_ua_support_mode.
   "! <p class="shorttext">SAP GUI for Windows</p>
   "! SAP GUI for Windows
   "! $values {@link zif_aff_tran_v1.data:co_ua_support_mode}
-  "! $default {@link zif_aff_tran_v1.data:co_ua_support_mode.supported}
+  "! $default {@link zif_aff_tran_v1.data:co_ua_support_mode.not_supported}
   TYPES ty_ua_win32_mode  TYPE ty_ua_support_mode.
 
   TYPES:

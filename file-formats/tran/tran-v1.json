@@ -71,21 +71,24 @@
             "ooTransaction",
             "parameterTransaction",
             "reportTransaction",
-            "variantTransaction"
+            "variantTransaction",
+            "menuTransaction"
           ],
           "enumTitles": [
             "Dialog Transaction",
             "OO Transaction",
             "Parameter Transaction",
             "Report Transaction",
-            "Variant Transaction"
+            "Variant Transaction",
+            "Menu Transaction (obsolete)"
           ],
           "enumDescriptions": [
             "The runtime calls a dynpro of a function group, module pool or report. The dynpro specified as initial screen must not be a selection screen. The program logic defines which screens are displayed after the initial screen.",
             "At runtime, the system calls a class method. The transaction links to either the ABAP Object Services Transaction Service (for persistent objects) or to a public method of a class. For instance methods, the system auto-creates a class instance.",
             "Parameter transactions specialize dialog or report transactions by presetting initial screen values. You can also skip the initial screen to prevent users from changing these predefined values.",
             "The runtime calls a dynpro of a report. The dynpro specified as initial screen must be a selection screen. The execution of a report usually has three stages: data entry, data processing, and data output.",
-            "Variant transactions customize dialog or report transactions by adapting menus and screens at runtime. They let you preset field values, set field attributes, or hide screens to streamline user interaction."
+            "Variant transactions customize dialog or report transactions by adapting menus and screens at runtime. They let you preset field values, set field attributes, or hide screens to streamline user interaction.",
+            "Menu Transaction are obsolate."
           ],
           "default": "parameterTransaction"
         },
@@ -601,7 +604,7 @@
                 "Supported",
                 "Not Supported"
               ],
-              "default": "supported"
+              "default": "notSupported"
             },
             "platinMode": {
               "title": "SAP GUI for Java",
@@ -619,7 +622,7 @@
                 "Supported",
                 "Not Supported"
               ],
-              "default": "supported"
+              "default": "notSupported"
             },
             "win32Mode": {
               "title": "SAP GUI for Windows",
@@ -637,7 +640,7 @@
                 "Supported",
                 "Not Supported"
               ],
-              "default": "supported"
+              "default": "notSupported"
             }
           },
           "additionalProperties": false
@@ -791,24 +794,30 @@
                     "description": "The maintenance status of an authorization object controls if AUTHORITY-CHECK runs for it in its application and whether an authorization default is added to a data of role by the profile generator when the app is in the role menu.",
                     "type": "string",
                     "enum": [
+                      "undefinedSpace",
                       "undefined",
                       "noDefault",
                       "defaultWithValues",
                       "defaultWithoutValues",
-                      "inactiveValues"
+                      "inactiveValues",
+                      "noAuthorizationCheck"
                     ],
                     "enumTitles": [
+                      "Undefined_Space",
                       "Undefined",
                       "No Default",
                       "Default With Field Values",
                       "Default Without Field Values",
-                      "Default Inactive"
+                      "Default Inactive",
+                      "No Authorization Check"
                     ],
                     "enumDescriptions": [
+                      "The maintenance status is undefined and must be specified.",
                       "The maintenance status is undefined and must be specified.",
                       "This status is given to all objects that are not required for the execution of functions in the application. The authorization check is executed in exactly the same way the statuses described above.",
                       "This default status is assigned to all objects that are used to protect functions within the associated application and for which the delivery of fixed values in one or more authorization fields would help to simplify authorization maintenance in roles.",
                       "This status is suitable for objects whose authorizations are required for using an application, but all of whose authorization fields have to be maintained by the role administrator with customer-specific values.",
+                      "Deliverable with or without field values. Inactive defaults are ignored in role maintenance. Assigned to objects protecting functions that should only be used if dictated by explicit customer requirements.",
                       "For objects with this status, the authorization check always returns the value sy-subrc = 0 regardless of which authorizations the user actually has. For objects belonging to the application areas Basis (S_*) and HR (P_* and PLOG), it is forbidden."
                     ],
                     "default": "defaultWithValues"
