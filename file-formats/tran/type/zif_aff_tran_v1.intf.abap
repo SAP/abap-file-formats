@@ -38,6 +38,9 @@ INTERFACE zif_aff_tran_v1
       "! Variant transactions customize dialog or report transactions by adapting menus and screens at runtime.
       "! They let you preset field values, set field attributes, or hide screens to streamline user interaction.
       variant_transaction   TYPE ty_transaction_type VALUE 'V',
+      "! <p class="shorttext">Menu Transaction (obsolete)</p>
+      "! Menu Transaction are obsolate.
+      menu_transaction   TYPE ty_transaction_type VALUE 'M',
     END OF co_transaction_type.
 
   "! <p class="shorttext">Program</p>
@@ -164,7 +167,7 @@ INTERFACE zif_aff_tran_v1
       "! Otherwise it uses a global ABAP class.
       local_in_program_indi     TYPE abap_bool,
       "! <p class="shorttext">Program</p>
-      "! Name of the program for the OO transacton
+      "! Name of the program for the OO transaction
       class_program_name        TYPE ty_class_program_name,
       "! <p class="shorttext">Class</p>
       "! Name of the ABAP class
@@ -302,7 +305,7 @@ INTERFACE zif_aff_tran_v1
 
   "! <p class="shorttext">Maintenance Status</p>
   "! The maintenance status of an authorization object controls if AUTHORITY-CHECK runs for it
-  "! in its application andwhether an authorization default is added to a data of role
+  "! in its application and whether an authorization default is added to a data of role
   "! by the profile generator when the app is in the role menu.
   "! $values {@link zif_aff_tran_v1.data:co_maintenance_status}
   "! $default {@link zif_aff_tran_v1.data:co_maintenance_status.default_with_values}
@@ -344,7 +347,7 @@ INTERFACE zif_aff_tran_v1
   "! $default {@link zif_aff_tran_v1.data:co_default_values_required.yes}
   TYPES ty_default_values_required TYPE c LENGTH 1.
   CONSTANTS:
-    "! <p class="shorttext">Default Values are requird</p>
+    "! <p class="shorttext">Default Values Are Required</p>
     BEGIN OF co_default_values_required,
       "! <p class="shorttext">Yes</p>
       "! Default values are required
@@ -360,9 +363,12 @@ INTERFACE zif_aff_tran_v1
     "! whether an authorization default is added to a data of role by the profile
     "! generator when the app is in the role menu.
     BEGIN OF co_maintenance_status,
+      "! <p class="shorttext">Undefined_Space</p>
+      "! The maintenance status is undefined and must be specified.
+      undefined_space        TYPE ty_maintenance_status VALUE ' ',
       "! <p class="shorttext">Undefined</p>
       "! The maintenance status is undefined and must be specified.
-      undefined              TYPE ty_maintenance_status VALUE ' ',
+      undefined              TYPE ty_maintenance_status VALUE 'U',
       "! <p class="shorttext">No Default</p>
       "! This status is given to all objects that are not required for the execution
       "! of functions in the application. The authorization check is executed in exactly
@@ -379,10 +385,14 @@ INTERFACE zif_aff_tran_v1
       "! administrator with customer-specific values.
       default_without_values TYPE ty_maintenance_status VALUE 'V',
       "! <p class="shorttext">Default Inactive</p>
+      "! Deliverable with or without field values. Inactive defaults are ignored in role maintenance. Assigned to objects protecting
+      "! functions that should only be used if dictated by explicit customer requirements.
+      inactive_values        TYPE ty_maintenance_status VALUE 'I',
+      "! <p class="shorttext">No Authorization Check</p>
       "! For objects with this status, the authorization check always returns the value sy-subrc = 0 regardless
       "! of which authorizations the user actually has. For objects belonging to the application areas
       "! Basis (S_*) and HR (P_* and PLOG), it is forbidden.
-      inactive_values        TYPE ty_maintenance_status VALUE 'I',
+      no_authorization_check type ty_maintenance_status VALUE 'N',
     END OF co_maintenance_status.
 
   "! $values {@link zif_aff_tran_v1.data:co_inheritance_mode}
@@ -481,7 +491,7 @@ INTERFACE zif_aff_tran_v1
       auth_object_name         TYPE ty_auth_object_name,
       "! <p class="shorttext">Maintenance Status</p>
       "! The maintenance status of an authorization object controls if AUTHORITY-CHECK runs for
-      "! it in its application and whether an authorization default is added to a data of role data by
+      "! it in its application and whether an authorization default is added to a data of role by
       "! the profile generator when the app is in the role menu.
       maintenance_status       TYPE ty_maintenance_status,
       "! <p class="shorttext">Documentation</p>
