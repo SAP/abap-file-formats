@@ -21,12 +21,14 @@
     "uiAttributes": {
       "inheritanceMode": "active",
       "pervasiveMode": "disabled",
-      "win32Mode": "notSupported"
+      "webguiMode": "supported",
+      "platinMode": "supported"
     }
   },
   "authorizations": {
     "authorizationDefaults": {
       "maintenanceMode": "manual",
+      "defaultValuesRequired": "yes",
       "authObjects": [
         {
           "authObjectName": "S_ABPLNGVS",
