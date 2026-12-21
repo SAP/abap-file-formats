@@ -40,7 +40,7 @@ INTERFACE zif_aff_tran_v1
       variant_transaction   TYPE ty_transaction_type VALUE 'V',
       "! <p class="shorttext">Menu Transaction (obsolete)</p>
       "! Menu Transaction are obsolate.
-      menu_transaction   TYPE ty_transaction_type VALUE 'M',
+      menu_transaction      TYPE ty_transaction_type VALUE 'M',
     END OF co_transaction_type.
 
   "! <p class="shorttext">Program</p>
@@ -261,6 +261,8 @@ INTERFACE zif_aff_tran_v1
     END OF ty_variant_transaction.
 
   TYPES:
+    "! <p class="shorttext">General Information</p>
+    "! General information
     BEGIN OF ty_general_information,
       "! <p class="shorttext">Type</p>
       "! The transaction type defines which object will be started at runtime when the transaction is called.
@@ -392,7 +394,7 @@ INTERFACE zif_aff_tran_v1
       "! For objects with this status, the authorization check always returns the value sy-subrc = 0 regardless
       "! of which authorizations the user actually has. For objects belonging to the application areas
       "! Basis (S_*) and HR (P_* and PLOG), it is forbidden.
-      no_authorization_check type ty_maintenance_status VALUE 'N',
+      no_authorization_check TYPE ty_maintenance_status VALUE 'N',
     END OF co_maintenance_status.
 
   "! $values {@link zif_aff_tran_v1.data:co_inheritance_mode}
@@ -692,8 +694,8 @@ INTERFACE zif_aff_tran_v1
   "! $default {@link zif_aff_tran_v1.data:co_ua_pervasive_mode.enabled}
   TYPES ty_ua_pervasive_mode TYPE c LENGTH 1.
   CONSTANTS:
-    "! <p class="shorttext">UI Attributes Inheritance Mode</p>
-    "! UI attributes inheritance mode
+    "! <p class="shorttext">UI Attributes Pervasive Mode</p>
+    "! Controls whether pervasive mode is enabled or disabled
     BEGIN OF co_ua_pervasive_mode,
       "! <p class="shorttext">Disabled</p>
       "! Disabled
@@ -704,7 +706,7 @@ INTERFACE zif_aff_tran_v1
     END OF co_ua_pervasive_mode.
 
   "! $values {@link zif_aff_tran_v1.data:co_ua_support_mode}
-  "! $default {@link zif_aff_tran_v1.data:co_ua_support_mode.supported}
+  "! $default {@link zif_aff_tran_v1.data:co_ua_support_mode.not_supported}
   TYPES ty_ua_support_mode TYPE c LENGTH 1.
   CONSTANTS:
     "! <p class="shorttext">SAP GUI Support</p>
@@ -721,17 +723,17 @@ INTERFACE zif_aff_tran_v1
   "! <p class="shorttext">SAP GUI for Java</p>
   "! SAP GUI for Java
   "! $values {@link zif_aff_tran_v1.data:co_ua_support_mode}
-  "! $default {@link zif_aff_tran_v1.data:co_ua_support_mode.supported}
+  "! $default {@link zif_aff_tran_v1.data:co_ua_support_mode.not_supported}
   TYPES ty_ua_platin_mode TYPE ty_ua_support_mode.
   "! <p class="shorttext">SAP GUI for HTML</p>
   "! SAP GUI for HTML
   "! $values {@link zif_aff_tran_v1.data:co_ua_support_mode}
-  "! $default {@link zif_aff_tran_v1.data:co_ua_support_mode.supported}
+  "! $default {@link zif_aff_tran_v1.data:co_ua_support_mode.not_supported}
   TYPES ty_ua_webgui_mode TYPE ty_ua_support_mode.
   "! <p class="shorttext">SAP GUI for Windows</p>
   "! SAP GUI for Windows
   "! $values {@link zif_aff_tran_v1.data:co_ua_support_mode}
-  "! $default {@link zif_aff_tran_v1.data:co_ua_support_mode.supported}
+  "! $default {@link zif_aff_tran_v1.data:co_ua_support_mode.not_supported}
   TYPES ty_ua_win32_mode  TYPE ty_ua_support_mode.
 
   TYPES:
