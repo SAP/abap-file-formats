@@ -10,7 +10,9 @@ SMTG  | Output Management Email Template | Others
 
 File | Cardinality | Definition | Schema | Example
 :--- | :--- | :--- | :--- | :---
-`<name>.smtg.json` | 1 | [`zif_aff_smtg_v2.intf.abap`](./type/zif_aff_smtg_v2.intf.abap) | [`smtg-v2.json`](./smtg-v2.json)
+`<name>.smtg.json` | 1 | [`zif_aff_smtg_v2.intf.abap`](./type/zif_aff_smtg_v2.intf.abap) | [`smtg-v2.json`](./smtg-v2.json) | [`multi_file_support_template.smtg.json`](./examples/multi_file_support_template.smtg.json)
+`<name>.smtg.<lang>.html` | 0...n | | - | [`multi_file_support_template.smtg.en.html`](./examples/multi_file_support_template.smtg.en.html)
+`<name>.smtg.<lang>.txt` | 0...n | | - | [`multi_file_support_template.smtg.en.txt`](./examples/multi_file_support_template.smtg.en.txt)
 
 ### Previous Versions
 

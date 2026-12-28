@@ -1,0 +1,6 @@
+Order confirmationDear {{CustomerName}},
+
+thank you for your order {{OrderId}}. It contains the following items:
+
+Best regards
+

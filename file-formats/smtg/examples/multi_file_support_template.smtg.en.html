@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Order confirmation</title>
+</head>
+<body>
+  <p>Dear {{CustomerName}},</p>
+  <p>thank you for your order {{OrderId}}. It contains the following items:</p>
+  <ul>
+    {{#each _Item}}
+    <li>{{_Item.Quantity}} x {{_Item.ItemName}}</li>
+    {{/each}}
+  </ul>
+  <p>Best regards</p>
+</body>
+</html>
