@@ -6,11 +6,6 @@ INTERFACE zif_aff_sia6_v1
   "! $values {@link zif_aff_sia6_v1.data:co_service_type }
   TYPES ty_service_type TYPE c LENGTH 4.
 
-  "! <p class="shorttext">Authorization Object Status</p>
-  "! Maintenance status of authorization objects
-  "! $values {@link zif_aff_sia6_v1.data:co_auth_status }
-  TYPES ty_auth_status  TYPE c LENGTH 2.
-
   "! <p class="shorttext">IAM App Type</p>
   "! Type of the IAM app
   "! $values {@link zif_aff_sia6_v1.data:co_app_type }
@@ -99,29 +94,6 @@ INTERFACE zif_aff_sia6_v1
       idoc                   TYPE ty_service_type VALUE 'IDOC',
 
     END OF co_service_type.
-
-  CONSTANTS:
-    "! <p class="shorttext">Authorization Object Status</p>
-    "! Authorization object maintenance statuses
-    BEGIN OF co_auth_status,
-
-      "! <p class="shorttext">Standard</p>
-      "! Standard
-      standard   TYPE ty_auth_status VALUE 'S',
-
-      "! <p class="shorttext">Maintained</p>
-      "! Maintained
-      maintained TYPE ty_auth_status VALUE 'G',
-
-      "! <p class="shorttext">Changed</p>
-      "! Changed
-      changed    TYPE ty_auth_status VALUE 'M',
-
-      "! <p class="shorttext">Updated</p>
-      "! Updated
-      updated    TYPE ty_auth_status VALUE 'U',
-
-    END OF co_auth_status.
 
   CONSTANTS:
     "! <p class="shorttext">IAM App Type</p>
@@ -299,10 +271,6 @@ INTERFACE zif_aff_sia6_v1
       "! Authorization field value ranges
       values            TYPE ty_auth_field_values,
 
-      "! <p class="shorttext">Status</p>
-      "! Maintenance status of authorization field
-      status            TYPE ty_auth_status,
-
       "! <p class="shorttext">Is Activity Field</p>
       "! Indicates whether the field is an activity field
       is_activity_field TYPE abap_bool,
@@ -328,10 +296,6 @@ INTERFACE zif_aff_sia6_v1
       "! $required
       number                  TYPE n LENGTH 4,
 
-      "! <p class="shorttext">Status</p>
-      "! Maintenance status of authorization instance
-      status                  TYPE ty_auth_status,
-
       "! <p class="shorttext">Is Inactive</p>
       "! Indicates whether the authorization instance is inactive
       is_inactive             TYPE abap_bool,
@@ -355,10 +319,6 @@ INTERFACE zif_aff_sia6_v1
       "! ID of the authorization object
       "! $required
       id             TYPE zif_aff_auth_types_v1=>ty_auth_object_name,
-
-      "! <p class="shorttext">Status</p>
-      "! Maintenance status of authorization object
-      status         TYPE ty_auth_status,
 
       "! <p class="shorttext">Authorization Instances</p>
       "! Authorization object instances

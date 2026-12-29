@@ -18,12 +18,10 @@
   "authorizationObjects": [
     {
       "id": "Z_AUTH_OBJ",
-      "status": "standard",
       "authorizations": [
         {
           "authorizationObjectId": "Z_AUTH_OBJ",
           "number": "0001",
-          "status": "standard",
           "fields": [
             {
               "id": "ACTVT",
@@ -32,7 +30,6 @@
                   "lowValue": "03"
                 }
               ],
-              "status": "standard",
               "isActivityField": true
             },
             {
@@ -42,8 +39,7 @@
                   "lowValue": "A",
                   "highValue": "B"
                 }
-              ],
-              "status": "standard"
+              ]
             }
           ]
         }

@@ -299,29 +299,6 @@
             "type": "string",
             "maxLength": 10
           },
-          "status": {
-            "title": "Status",
-            "description": "Maintenance status of authorization object",
-            "type": "string",
-            "enum": [
-              "standard",
-              "maintained",
-              "changed",
-              "updated"
-            ],
-            "enumTitles": [
-              "Standard",
-              "Maintained",
-              "Changed",
-              "Updated"
-            ],
-            "enumDescriptions": [
-              "Standard",
-              "Maintained",
-              "Changed",
-              "Updated"
-            ]
-          },
           "authorizations": {
             "title": "Authorization Instances",
             "description": "Authorization object instances",
@@ -344,29 +321,6 @@
                   "type": "string",
                   "maxLength": 4,
                   "pattern": "^[0-9]+$"
-                },
-                "status": {
-                  "title": "Status",
-                  "description": "Maintenance status of authorization instance",
-                  "type": "string",
-                  "enum": [
-                    "standard",
-                    "maintained",
-                    "changed",
-                    "updated"
-                  ],
-                  "enumTitles": [
-                    "Standard",
-                    "Maintained",
-                    "Changed",
-                    "Updated"
-                  ],
-                  "enumDescriptions": [
-                    "Standard",
-                    "Maintained",
-                    "Changed",
-                    "Updated"
-                  ]
                 },
                 "isInactive": {
                   "title": "Is Inactive",
@@ -413,29 +367,6 @@
                           },
                           "additionalProperties": false
                         }
-                      },
-                      "status": {
-                        "title": "Status",
-                        "description": "Maintenance status of authorization field",
-                        "type": "string",
-                        "enum": [
-                          "standard",
-                          "maintained",
-                          "changed",
-                          "updated"
-                        ],
-                        "enumTitles": [
-                          "Standard",
-                          "Maintained",
-                          "Changed",
-                          "Updated"
-                        ],
-                        "enumDescriptions": [
-                          "Standard",
-                          "Maintained",
-                          "Changed",
-                          "Updated"
-                        ]
                       },
                       "isActivityField": {
                         "title": "Is Activity Field",
