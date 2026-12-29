@@ -193,8 +193,8 @@
         "type": "object",
         "properties": {
           "id": {
-            "title": "Service Name",
-            "description": "Service name",
+            "title": "Service ID",
+            "description": "Service ID",
             "type": "string",
             "maxLength": 40
           },

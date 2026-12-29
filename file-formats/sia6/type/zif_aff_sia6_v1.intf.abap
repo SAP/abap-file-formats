@@ -242,8 +242,8 @@ INTERFACE zif_aff_sia6_v1
     "! Service assignment
     BEGIN OF ty_service,
 
-      "! <p class="shorttext">Service Name</p>
-      "! Service name
+      "! <p class="shorttext">Service ID</p>
+      "! Service ID
       "! $required
       id                      TYPE c LENGTH 40,
 
@@ -277,11 +277,11 @@ INTERFACE zif_aff_sia6_v1
 
       "! <p class="shorttext">Low Value</p>
       "! Low value
-      low_value  TYPE c LENGTH 40,
+      low_value  TYPE zif_aff_auth_types_v1=>ty_auth_value,
 
       "! <p class="shorttext">High Value</p>
       "! High value
-      high_value TYPE c LENGTH 40,
+      high_value TYPE zif_aff_auth_types_v1=>ty_auth_value,
 
     END OF ty_auth_field_value.
 
