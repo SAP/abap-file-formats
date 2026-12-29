@@ -263,12 +263,6 @@
               "IDoc (Intermediate Document)"
             ]
           },
-          "serviceId": {
-            "title": "Service ID",
-            "description": "ID of the underlying service",
-            "type": "string",
-            "maxLength": 30
-          },
           "uiadIdSource": {
             "title": "Launchpad App Descriptor Item ID Source",
             "description": "Launchpad app descriptor item assigned as service source",
@@ -350,12 +344,6 @@
                   "type": "string",
                   "maxLength": 4,
                   "pattern": "^[0-9]+$"
-                },
-                "serviceIdSource": {
-                  "title": "Service ID Source",
-                  "description": "Service ID source",
-                  "type": "string",
-                  "maxLength": 30
                 },
                 "status": {
                   "title": "Status",

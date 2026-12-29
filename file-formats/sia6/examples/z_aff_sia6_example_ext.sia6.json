@@ -12,8 +12,7 @@
   "services": [
     {
       "id": "Z_SRVC_EXAMPLE",
-      "type": "odataV4",
-      "serviceId": "30C9E656A21BF6F30B3DA55ABE8BF8"
+      "type": "odataV4"
     }
   ],
   "authorizationObjects": [
@@ -24,7 +23,6 @@
         {
           "authorizationObjectId": "Z_AUTH_OBJ",
           "number": "0001",
-          "serviceIdSource": "30C9E656A21BF6F30B3DA55ABE8BF8",
           "status": "standard",
           "fields": [
             {

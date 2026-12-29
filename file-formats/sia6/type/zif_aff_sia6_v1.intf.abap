@@ -245,16 +245,12 @@ INTERFACE zif_aff_sia6_v1
       "! <p class="shorttext">Service ID</p>
       "! Service ID
       "! $required
-      id                      TYPE c LENGTH 40,
+      id                      TYPE zif_aff_types_v1=>ty_object_name_40,
 
       "! <p class="shorttext">Service Type</p>
       "! Type of the service
       "! $required
       type                    TYPE ty_service_type,
-
-      "! <p class="shorttext">Service ID</p>
-      "! ID of the underlying service
-      service_id              TYPE c LENGTH 30,
 
       "! <p class="shorttext">Launchpad App Descriptor Item ID Source</p>
       "! Launchpad app descriptor item assigned as service source
@@ -331,10 +327,6 @@ INTERFACE zif_aff_sia6_v1
       "! Authorization object instance number
       "! $required
       number                  TYPE n LENGTH 4,
-
-      "! <p class="shorttext">Service ID Source</p>
-      "! Service ID source
-      service_id_source       TYPE c LENGTH 30,
 
       "! <p class="shorttext">Status</p>
       "! Maintenance status of authorization instance
