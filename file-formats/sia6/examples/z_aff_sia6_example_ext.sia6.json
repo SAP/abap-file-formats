@@ -1,0 +1,57 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Example IAM app",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "external",
+    "restrictionTypeMigStatus": "migrated"
+  },
+  "services": [
+    {
+      "id": "Z_SRVC_EXAMPLE",
+      "type": "odataV4"
+    }
+  ],
+  "authorizationObjects": [
+    {
+      "id": "Z_AUTH_OBJ",
+      "authorizations": [
+        {
+          "authorizationObjectId": "Z_AUTH_OBJ",
+          "number": "0001",
+          "fields": [
+            {
+              "id": "ACTVT",
+              "values": [
+                {
+                  "lowValue": "03"
+                }
+              ],
+              "isActivityField": true
+            },
+            {
+              "id": "Z_AUTH_FLD",
+              "values": [
+                {
+                  "lowValue": "A",
+                  "highValue": "B"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "restrictionTypes": [
+    {
+      "id": "Z_RSTR_TYP",
+      "writeAccess": true,
+      "readAccess": true,
+      "f4Access": true
+    }
+  ]
+}
